@@ -1,0 +1,257 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "description": "Backend de la plateforme UpcycleConnect (Mission 1)",
+        "title": "API UpcycleConnect",
+        "termsOfService": "http://swagger.io/terms/",
+        "contact": {
+            "name": "Support UpcycleConnect",
+            "email": "contact@upcycleconnect.fr"
+        },
+        "version": "1.0"
+    },
+    "host": "localhost:8080",
+    "basePath": "/",
+    "paths": {
+        "/api/auth/login": {
+            "post": {
+                "description": "Authentification et récupération du token JWT",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Authentification"
+                ],
+                "summary": "Connexion utilisateur",
+                "parameters": [
+                    {
+                        "description": "Informations de connexion",
+                        "name": "input",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/models.LoginInput"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    }
+                }
+            }
+        },
+        "/api/auth/me": {
+            "get": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Récupère les données de l'utilisateur actuellement connecté via son token JWT",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Authentification"
+                ],
+                "summary": "Profil utilisateur connecté",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/models.Utilisateur"
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    }
+                }
+            }
+        },
+        "/api/auth/register": {
+            "post": {
+                "description": "Crée un nouveau compte pour un particulier, artisan ou professionnel",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Authentification"
+                ],
+                "summary": "Inscription utilisateur",
+                "parameters": [
+                    {
+                        "description": "Informations d'inscription",
+                        "name": "input",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/models.RegisterInput"
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "409": {
+                        "description": "Conflict",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "models.LoginInput": {
+            "type": "object",
+            "required": [
+                "email",
+                "mot_de_passe"
+            ],
+            "properties": {
+                "email": {
+                    "type": "string"
+                },
+                "mot_de_passe": {
+                    "type": "string"
+                }
+            }
+        },
+        "models.RegisterInput": {
+            "type": "object",
+            "required": [
+                "email",
+                "mot_de_passe",
+                "nom",
+                "prenom"
+            ],
+            "properties": {
+                "email": {
+                    "type": "string"
+                },
+                "mot_de_passe": {
+                    "type": "string",
+                    "minLength": 6
+                },
+                "nom": {
+                    "type": "string"
+                },
+                "prenom": {
+                    "type": "string"
+                },
+                "telephone": {
+                    "type": "string"
+                }
+            }
+        },
+        "models.Utilisateur": {
+            "type": "object",
+            "properties": {
+                "actif": {
+                    "type": "boolean"
+                },
+                "adresse": {
+                    "type": "string"
+                },
+                "code_postal": {
+                    "type": "string"
+                },
+                "date_inscription": {
+                    "type": "string"
+                },
+                "derniere_connexion": {
+                    "type": "string"
+                },
+                "email": {
+                    "type": "string"
+                },
+                "email_verifie": {
+                    "type": "boolean"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "langue_id": {
+                    "type": "integer"
+                },
+                "nom": {
+                    "type": "string"
+                },
+                "onesignal_player_id": {
+                    "type": "string"
+                },
+                "pays": {
+                    "type": "string"
+                },
+                "photo_profil": {
+                    "type": "string"
+                },
+                "prenom": {
+                    "type": "string"
+                },
+                "stripe_customer_id": {
+                    "type": "string"
+                },
+                "telephone": {
+                    "type": "string"
+                },
+                "tutoriel_vu": {
+                    "type": "boolean"
+                },
+                "ville": {
+                    "type": "string"
+                }
+            }
+        }
+    },
+    "securityDefinitions": {
+        "BearerAuth": {
+            "type": "apiKey",
+            "name": "Authorization",
+            "in": "header"
+        }
+    }
+}
